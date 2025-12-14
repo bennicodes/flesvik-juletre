@@ -50,7 +50,12 @@ function App() {
         <section className={styles.descriptionSection}>
           <div className={styles.description}>
             <div className={styles.textContainer}>
-              <h2>Sjølhogst på Flesvik Gård</h2>
+              <div>
+                <h2>Sjølhogst på Flesvik Gård</h2>
+                <h4>
+                  <strong>Adresse:</strong> Feiringvegen 1346, 2093 Feiring
+                </h4>
+              </div>
               <p>
                 Flesvik Juletre handler ikke bare om å kjøpe et tre, men om å
                 skape minner. Gjør selvhogst til en årlig tradisjon for hele
