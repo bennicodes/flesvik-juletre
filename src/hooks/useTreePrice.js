@@ -21,7 +21,8 @@ export default function useTreePrice(formData) {
     setBasePrice(base);
 
     // Height surcharge
-    const height = parseFloat(formData.treeHeight) || 2.3;
+    const height =
+      parseFloat(String(formData.treeHeight).replace(",", ".")) || 2.3;
     let extra = 0;
 
     if (formData.treeType && HEIGHT_SURCHARGE[formData.treeType]) {

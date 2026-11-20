@@ -3,19 +3,18 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: inherit;
   color: var(--text-color);
-  animation: var(--fade-in);
+}
+
+.rootContainer main {
+  flex: 1;
+  width: 100%;
 }
 
 /* Header */
 .header {
   position: relative;
   width: 100%;
-}
-main {
-  width: 100%;
-  padding: 0;
 }
 
 .navbarContainer {
@@ -29,11 +28,13 @@ main {
 /* -------------------- HERO SECTION -------------------- */
 .heroSection {
   position: relative;
-  color: var(--text-color);
   width: 100%;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: calc(var(--nav-height) + var(--spacing-large)) var(--spacing-medium)
+    var(--spacing-xl);
 
   background-image: url("/assets/images/winter-cabin.JPEG");
   background-position: bottom;
@@ -42,37 +43,46 @@ main {
   background-attachment: fixed;
 }
 
+/* Scrim so the text reads on any part of the photo */
+.heroSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 22, 34, 0.15) 0%,
+    rgba(12, 22, 34, 0.45) 55%,
+    rgba(12, 22, 34, 0.6) 100%
+  );
+}
+
 .heroOverlay {
   position: relative;
-  background-color: rgba(116, 156, 190, 0.5);
-  backdrop-filter: blur(4px);
-  border-radius: var(--border-radius-small);
-  max-width: 700px;
+  max-width: 720px;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  gap: var(--spacing-medium);
+  align-items: center;
+  gap: var(--spacing-large);
   text-align: center;
-  margin: 0 var(--spacing-large);
-  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
-  font-family: var(--main-font);
+  animation: var(--fade-in);
 }
 
 .heroHeading {
   color: var(--secondary-text-color);
   font-family: var(--logo-font);
-  font-size: var(--xl-font);
-  font-weight: bold;
-  margin-bottom: var(--spacing-medium);
-  text-align: center;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
 .introHeading {
   color: var(--secondary-text-color);
-  font-family: var(--main-font);
-  font-weight: bold;
-  margin: 0 var(--spacing-large) var(--spacing-large) var(--spacing-large);
-  line-height: 1.4;
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 34ch;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 }
 
 /* Button group */
@@ -81,274 +91,133 @@ main {
   justify-content: center;
 }
 
-/* -------------------- BUTTONS -------------------- */
-.buttonGroup .primaryButton {
-  min-width: 250px;
-  background-color: var(--secondary-color);
-  color: var(--secondary-text-color);
-  border: 1px solid var(--secondary-text-color);
-  padding: var(--spacing-small) var(--spacing-large);
-  border-radius: var(--border-radius-small);
-  font-family: var(--main-font);
-  font-weight: bold;
-  transition: 0.2s ease;
-}
-
-.buttonGroup .primaryButton:hover {
-  background-color: var(--secondary-text-color);
-  color: var(--secondary-color);
-  box-shadow: 0 0 16px var(--secondary-color);
-  border: 1px solid var(--secondary-color);
-  transform: scale(0.97);
-  cursor: pointer;
+.primaryButton {
+  min-width: 240px;
+  min-height: 52px;
+  font-size: var(--medium-font);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 /* -------------------- DESCRIPTION SECTION -------------------- */
 .descriptionSection {
   width: 100%;
-  background-color: var(--background-color);
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-large);
   display: flex;
   flex-direction: column;
-  /* gap: var(--spacing-small); */
+  gap: var(--spacing-xl);
 }
 
 .description {
-  width: 100%;
-  display: flex;
-  justify-content: space-evenly;
-  padding: var(--spacing-large) var(--spacing-xl);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--spacing-xl);
 }
 
 .textContainer {
-  width: 50%;
-  color: var(--text-color);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-large);
-  margin: auto 0;
-  font-family: var(--main-font);
+  gap: var(--spacing-medium);
+  max-width: 60ch;
 }
+
 .textContainer h2 {
   color: var(--secondary-color);
   font-size: var(--large-font);
-  font-weight: bold;
-  margin-bottom: var(--spacing-small);
+  font-weight: 700;
 }
-.textContainer h4 {
-  font-family: var(--main-font);
+
+.address {
+  margin-top: var(--spacing-small);
+  color: var(--text-soft);
+  font-size: var(--base-font);
 }
-.textContainer p {
-  font-size: var(--medium-font);
-  line-height: 1.4;
+.address strong {
+  color: var(--text-color);
+}
+
+.textContainer p:not(.address) {
+  font-size: 1.1rem;
+  line-height: 1.65;
 }
 
 .imageContainer {
   width: 100%;
-  flex-basis: 33%;
-  padding: var(--spacing-medium);
-  background-size: contain;
-}
-.descriptionImage {
-  max-height: 500px;
 }
 
-.divider {
-  width: 90%;
-  height: 2px;
-  background-color: var(--secondary-color);
-  margin: var(--spacing-medium) auto;
+.descriptionImage {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-raised);
 }
-/* -------------------- MAIN & FOOTER -------------------- */
-main {
-  flex: 1;
+
+/* Short line – tree – short line */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-medium);
+  color: var(--secondary-color);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  width: 120px;
+  height: 1px;
+  background-color: var(--secondary-color);
+  opacity: 0.5;
+}
+
+.dividerIcon {
+  width: 20px;
+  height: 20px;
 }
 
 /* -------------------- RESPONSIVE -------------------- */
-
-/* 📱 Mobile first (under 600px) */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .heroSection {
-    min-height: 80vh;
+    min-height: 85vh;
     background-attachment: scroll;
-    /* background-position: center; */
   }
 
-  .heroVideo {
-    height: 100%;
-  }
-
-  .heroOverlay {
-    background-color: rgba(116, 156, 190, 0.2);
-    position: relative;
-    margin: var(--spacing-large) var(--spacing-small);
-    padding: var(--spacing-large);
-    max-width: 90%;
-  }
-
-  .heroHeading {
-    font-size: var(--large-font);
-  }
-
-  .introHeading {
-    font-size: var(--base-font);
-    margin-bottom: var(--spacing-medium);
-  }
-
-  .buttonGroup {
-    flex-direction: column;
-    gap: var(--spacing-small);
-  }
-  .buttonGroup .primaryButton {
-    font-size: var(--base-font);
+  .descriptionSection {
+    padding: var(--spacing-large) var(--spacing-medium) var(--spacing-xl);
+    gap: var(--spacing-large);
   }
 
   .description {
-    flex-direction: column;
-    align-items: center;
-    padding: var(--spacing-medium);
+    grid-template-columns: 1fr;
+    gap: var(--spacing-large);
   }
-  .secondDescription {
-    flex-direction: column-reverse;
+
+  /* Image always above text on small screens */
+  .secondDescription .imageContainer {
+    order: -1;
+  }
+  .description:not(.secondDescription) .imageContainer {
+    order: -1;
   }
 
   .textContainer {
-    width: 100%;
-    text-align: center;
+    max-width: none;
   }
 
   .textContainer h2 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
-  .textContainer p {
+  .textContainer p:not(.address) {
     font-size: 1rem;
   }
 
-  .imageContainer {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
   .descriptionImage {
-    width: 100%;
-    max-height: 300px;
-    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    max-height: 360px;
   }
-
-  .divider {
-    width: 80%;
-    height: 1px;
-  }
-}
-
-/* 💻 Tablet (601px - 1024px) */
-@media (min-width: 601px) and (max-width: 1024px) {
-  .heroSection {
-    min-height: 90vh;
-  }
-
-  .heroOverlay {
-    padding: var(--spacing-large);
-    margin: var(--spacing-large);
-    max-width: 80%;
-  }
-
-  .heroHeading {
-    font-size: 2.5rem;
-  }
-
-  .introHeading {
-    font-size: 1.1rem;
-    margin-bottom: var(--spacing-large);
-  }
-
-  .description {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-large);
-    padding: var(--spacing-large);
-  }
-  .secondDescription {
-    flex-direction: column-reverse;
-  }
-
-  .textContainer {
-    width: 90%;
-    text-align: center;
-  }
-
-  .textContainer h2 {
-    font-size: 1.75rem;
-  }
-
-  .textContainer p {
-    font-size: 1.1rem;
-  }
-
-  .imageContainer {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  .descriptionImage {
-    max-height: 400px;
-    width: 80%;
-    object-fit: cover;
-  }
-
-  .divider {
-    width: 85%;
-  }
-}
-
-/* 🖥️ Desktop (over 1024px) */
-@media (min-width: 1025px) {
-  .heroSection {
-    min-height: 100vh;
-  }
-
-  .heroOverlay {
-    padding: var(--spacing-xl);
-  }
-
-  .heroHeading {
-    font-size: var(--xl-font);
-  }
-
-  .introHeading {
-    font-size: var(--medium-font);
-  }
-
-  .description {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .textContainer {
-    width: 50%;
-  }
-
-  .imageContainer {
-    width: 50%;
-  }
-
-  .descriptionImage {
-    max-height: 500px;
-  }
-}
-/* ---------- */
-/* Animations */
-/* ---------- */
-
-@keyframes fadeLoop {
-  0%,
-  98% {
-    opacity: 1;
-  }
-  99%,
-  100% {
-    opacity: 0.99;
-  } /* Tiny fade hides loop jump */
 }

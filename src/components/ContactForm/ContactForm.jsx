@@ -1,4 +1,12 @@
-import { useState } from "react";
+import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useRef, useState } from "react";
+import {
+  DELIVERY_POSTCODES,
+  DELIVERY_WEEKS,
+  SHIPPING_FEE,
+  VIPPS_NUMBER,
+} from "../../config/delivery";
 import { sendContactEmail } from "../../config/emailJsConfig";
 import useContactFormValidation from "../../hooks/useFormValidation";
 import useTreePrice, {
@@ -9,33 +17,72 @@ import Button from "../Button/Button";
 import Spinner from "../Spinner/Spinner";
 import styles from "./ContactForm.module.css";
 
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    address: "",
-    postalNumber: "",
-    postalCity: "",
-    treeType: "",
-    treeForm: "",
-    branchDensity: "",
-    treeHeight: "",
-    message: "",
-  });
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  address: "",
+  postalNumber: "",
+  postalCity: "",
+  treeType: "",
+  treeForm: "",
+  branchDensity: "",
+  treeHeight: "",
+  message: "",
+};
 
+const RADIO_GROUPS = [
+  {
+    name: "treeType",
+    legend: "Type juletre",
+    options: [
+      { id: "fjelledelgran", value: "Fjelledelgran" },
+      { id: "norsk-gran", value: "Norsk gran" },
+    ],
+  },
+  {
+    name: "treeForm",
+    legend: "Form",
+    options: [
+      { id: "narrow", value: "Smalt tre", label: "Smalt tre" },
+      { id: "wide", value: "Bredt tre", label: "Bredt tre" },
+    ],
+  },
+  {
+    name: "branchDensity",
+    legend: "Tetthet på kvistene",
+    options: [
+      { id: "thick", value: "Tette kvister", label: "Tett med kvister" },
+      {
+        id: "open",
+        value: "Åpent mellom kvistene",
+        label: "Åpent mellom kvistene",
+      },
+    ],
+  },
+];
+
+const formatHeight = (height) => String(height).replace(".", ",");
+
+const ContactForm = () => {
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [isLoading, setIsLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [characterCount, setCharacterCount] = useState(0);
-  const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [confirmedOrder, setConfirmedOrder] = useState(null);
+  const formRef = useRef(null);
+  const confirmationRef = useRef(null);
 
   const { errors, validate, validateField } = useContactFormValidation();
 
   // Price calculation
   const { basePrice, heightExtra, totalPrice } = useTreePrice(formData);
-  const shippingFee = basePrice ? 100 : 0;
+  const shippingFee = basePrice ? SHIPPING_FEE : 0;
   const price = shippingFee + totalPrice;
+
+  const outsideDeliveryArea =
+    formData.postalNumber.length === 4 &&
+    !DELIVERY_POSTCODES.includes(formData.postalNumber);
 
   // ---------------------
 
@@ -52,9 +99,8 @@ const ContactForm = () => {
       [name]: newValue,
     }));
 
-    if (name === "message") {
-      setCharacterCount(newValue.length);
-    }
+    // Radio buttons have no blur worth waiting for – clear their error right away
+    if (submitted && e.target.type === "radio") validateField(name, newValue);
   };
 
   const handleBlur = (e) => {
@@ -65,12 +111,18 @@ const ContactForm = () => {
   // Submit logic
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSuccessMessage("");
+    if (isLoading) return;
     setErrorMessage("");
     setSubmitted(true);
 
     const isValid = validate(formData);
-    if (!isValid) return;
+    if (!isValid) {
+      // Move focus to the first field that needs fixing
+      requestAnimationFrame(() => {
+        formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+      });
+      return;
+    }
 
     // Set default height if not filled
     const updatedFormData = {
@@ -81,377 +133,326 @@ const ContactForm = () => {
     try {
       setIsLoading(true);
       await sendContactEmail(updatedFormData);
-      setErrorMessage("");
-      setSuccessMessage(
-        "Takk for bestillingen! Vi tar kontakt så fort som mulig."
-      );
-
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        address: "",
-        postalNumber: "",
-        postalCity: "",
-        treeType: "",
-        treeForm: "",
-        branchDensity: "",
-        treeHeight: "",
-        message: "",
+      setConfirmedOrder({ ...updatedFormData, price, heightExtra });
+      setFormData(EMPTY_FORM);
+      setSubmitted(false);
+      requestAnimationFrame(() => {
+        confirmationRef.current?.focus();
+        confirmationRef.current?.scrollIntoView({ block: "start" });
       });
-      setCharacterCount(0);
     } catch {
-      setErrorMessage("Beklager, noe gikk galt. Vennligst prøv igjen senere.");
+      setErrorMessage(
+        "Beklager, bestillingen ble ikke sendt. Prøv igjen, eller ring oss på 970 88 994."
+      );
     } finally {
       setIsLoading(false);
-      setTimeout(() => setSuccessMessage(""), 3000);
     }
   };
 
-  return (
-    <fieldset className={styles.formContainer}>
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        {/* -------------------- */}
-        <div className={styles.inputGroup}>
-          <div
-            className={`${styles.inputWrapper} ${
-              formData.name ? styles.filled : ""
-            }`}
-          >
-            <label htmlFor="name">Navn</label>
-            <input
-              type="text"
-              name="name"
-              id="name"
-              maxLength={50}
-              onChange={handleChange}
-              value={formData.name}
-              onBlur={handleBlur}
-            />
-          </div>
-          {errors.name && <p className={styles.errorMessage}>{errors.name}</p>}
-        </div>
+  const fieldProps = (name) => ({
+    id: name,
+    name,
+    value: formData[name],
+    onChange: handleChange,
+    onBlur: handleBlur,
+    "aria-invalid": errors[name] ? "true" : undefined,
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
 
-        {/* -------------------- */}
-        <div className={styles.inputGroup}>
-          <div
-            className={`${styles.inputWrapper} ${
-              formData.email ? styles.filled : ""
-            }`}
-          >
-            <label htmlFor="email">E-post</label>
-            <input
-              type="email"
-              name="email"
-              id="email"
-              onChange={handleChange}
-              value={formData.email}
-              onBlur={handleBlur}
-            />
-          </div>
-          {errors.email && (
-            <p className={styles.errorMessage}>{errors.email}</p>
-          )}
-        </div>
+  const errorFor = (name) =>
+    errors[name] ? (
+      <p id={`${name}-error`} className={styles.errorMessage}>
+        {errors[name]}
+      </p>
+    ) : null;
 
-        {/* -------------------- */}
-        <div className={styles.inputGroup}>
-          <div
-            className={`${styles.inputWrapper} ${
-              formData.phone ? styles.filled : ""
-            }`}
-          >
-            <label htmlFor="phone">Telefon</label>
-            <input
-              type="tel"
-              name="phone"
-              id="phone"
-              onChange={handleChange}
-              value={formData.phone}
-              onBlur={handleBlur}
-            />
-          </div>
-          {errors.phone && (
-            <p className={styles.errorMessage}>{errors.phone}</p>
-          )}
-        </div>
-        {/* -------------------- */}
+  // -------------------- Confirmation --------------------
+  if (confirmedOrder) {
+    return (
+      <section
+        className={styles.confirmation}
+        ref={confirmationRef}
+        tabIndex={-1}
+        aria-live="polite"
+      >
+        <FontAwesomeIcon icon={faCircleCheck} className={styles.checkIcon} />
+        <h2>Takk for bestillingen, {confirmedOrder.name.split(" ")[0]}!</h2>
+        <p>
+          Vi har sendt en bekreftelse til <strong>{confirmedOrder.email}</strong>{" "}
+          og tar kontakt så fort som mulig.
+        </p>
 
-        {/* -------------------- */}
-        <div className={styles.inputGroup}>
-          <div
-            className={`${styles.inputWrapper} ${
-              formData.address ? styles.filled : ""
-            }`}
-          >
-            <label htmlFor="address">Leveringsadresse</label>
-            <input
-              type="text"
-              name="address"
-              id="address"
-              onChange={handleChange}
-              value={formData.address}
-              onBlur={handleBlur}
-            />
-          </div>
-          {errors.address && (
-            <p className={styles.errorMessage}>{errors.address}</p>
-          )}
-        </div>
-        {/* -------------------- */}
-
-        {/* -------------------- */}
-        <div className={`${styles.inputGroup} ${styles.postal}`}>
-          <div className={`${styles.postalContainer} ${styles.postNumberGroup}`}>
-            <div
-              className={`${styles.inputWrapper} ${styles.postalNumber} ${
-                formData.postalNumber ? styles.filled : ""
-              }`}
-            >
-              <label htmlFor="postalNumber">Postnummer</label>
-              <input
-                type="number"
-                name="postalNumber"
-                id="postalNumber"
-                onChange={handleChange}
-                value={formData.postalNumber}
-                onBlur={handleBlur}
-              />
-            </div>
-            {errors.postalNumber && (
-              <p className={styles.errorMessage}>{errors.postalNumber}</p>
-            )}
-          </div>
-          <div className={styles.postalContainer}>
-            <div
-              className={`${styles.inputWrapper} ${styles.postalCity} ${
-                formData.postalCity ? styles.filled : ""
-              }`}
-            >
-              <label htmlFor="postalCity">By/Sted</label>
-              <input
-                type="text"
-                name="postalCity"
-                id="postalCity"
-                onChange={handleChange}
-                value={formData.postalCity}
-                onBlur={handleBlur}
-                min="1"
-              />
-            </div>
-            {errors.postalCity && (
-              <p className={styles.errorMessage}>{errors.postalCity}</p>
-            )}
-          </div>
-        </div>
-        {/* -------------------- */}
-
-        {/* -------------------- Radio Groups -------------------- */}
-        {/* Tree Type */}
-        <div className={`${styles.inputGroup} ${styles.radioGroups}`}>
-          <div className={styles.radioGroupWrapper}>
-            <div className={styles.radioGroup}>
-              <p className={styles.radioLabel}>Velg type juletre:</p>
-              <label htmlFor="fjelledelgran" className={styles.radioOption}>
-                <input
-                  type="radio"
-                  id="fjelledelgran"
-                  name="treeType"
-                  value="Fjelledelgran"
-                  checked={formData.treeType === "Fjelledelgran"}
-                  onChange={handleChange}
-                />
-                Fjelledelgran
-                <span className={styles.price}>
-                  ({TREE_PRICES["Fjelledelgran"]} kr)
-                </span>
-              </label>
-              <label htmlFor="norsk-gran" className={styles.radioOption}>
-                <input
-                  type="radio"
-                  id="norsk-gran"
-                  name="treeType"
-                  value={"Norsk gran"}
-                  checked={formData.treeType === "Norsk gran"}
-                  onChange={handleChange}
-                />
-                Norsk gran
-                <span className={styles.price}>
-                  ({TREE_PRICES["Norsk gran"]} kr)
-                </span>
-              </label>
-            </div>
-            {errors.treeType && (
-              <p className={styles.errorMessage}>{errors.treeType}</p>
-            )}
-          </div>
-
-          {/* Tree Form */}
-          <div className={styles.radioGroupWrapper}>
-            <div className={styles.radioGroup}>
-              <p className={styles.radioLabel}>Velg form:</p>
-              <label htmlFor="narrow" className={styles.radioOption}>
-                <input
-                  type="radio"
-                  id="narrow"
-                  name="treeForm"
-                  value="Smalt tre"
-                  checked={formData.treeForm === "Smalt tre"}
-                  onChange={handleChange}
-                />
-                Smalt tre
-              </label>
-              <label htmlFor="wide" className={styles.radioOption}>
-                <input
-                  type="radio"
-                  id="wide"
-                  name="treeForm"
-                  value="Bredt tre"
-                  checked={formData.treeForm === "Bredt tre"}
-                  onChange={handleChange}
-                />
-                Bredt tre
-              </label>
-            </div>
-            {errors.treeForm && (
-              <p className={styles.errorMessage}>{errors.treeForm}</p>
-            )}
-          </div>
-
-          {/* Branch Density */}
-          <div className={styles.radioGroupWrapper}>
-            <div className={styles.radioGroup}>
-              <p className={styles.radioLabel}>Velg tetthet på kvistene:</p>
-              <label htmlFor="thick" className={styles.radioOption}>
-                <input
-                  type="radio"
-                  id="thick"
-                  name="branchDensity"
-                  value="Tette kvister"
-                  checked={formData.branchDensity === "Tette kvister"}
-                  onChange={handleChange}
-                />
-                Tett med kvister
-              </label>
-              <label htmlFor="open" className={styles.radioOption}>
-                <input
-                  type="radio"
-                  id="open"
-                  name="branchDensity"
-                  value="Åpent mellom kvistene"
-                  checked={formData.branchDensity === "Åpent mellom kvistene"}
-                  onChange={handleChange}
-                />
-                Åpent mellom kvistene
-              </label>
-            </div>
-            {errors.branchDensity && (
-              <p className={styles.errorMessage}>{errors.branchDensity}</p>
-            )}
-          </div>
-        </div>
-
-        {/* Tree Height */}
-        <div className={styles.inputGroup}>
-          <div
-            className={`${styles.inputWrapper} ${
-              formData.treeHeight ? styles.filled : ""
-            }`}
-          >
-            <div className={styles.labelWrapper}>
-              <label htmlFor="treeHeight" className={styles.treeHeightLabel}>
-                Skriv inn høyden på treet (standard 2,30m)
-              </label>
-            </div>
-            <input
-              type="number"
-              name="treeHeight"
-              placeholder="2,30"
-              onChange={handleChange}
-              value={formData.treeHeight}
-              onBlur={handleBlur}
-              className={styles.heightInput}
-            />
-            <span className={styles.heightUnit}>m</span>
-            <ul className={styles.heightList}>
-              <li>
-                <p>
-                  Fjelledelgran over {HEIGHT_SURCHARGE["Fjelledelgran"].limit}m{" "}
-                  <span>(+ {HEIGHT_SURCHARGE["Fjelledelgran"].extra} kr)</span>
-                </p>
-              </li>
-              <li>
-                <p>
-                  Norsk gran over {HEIGHT_SURCHARGE["Norsk gran"].limit} m{" "}
-                  <span>(+ {HEIGHT_SURCHARGE["Norsk gran"].extra} kr)</span>
-                </p>
-              </li>
-            </ul>
-          </div>
-          {errors.treeHeight && (
-            <p className={styles.errorMessage}>{errors.treeHeight}</p>
-          )}
-        </div>
-
-        {/* -------------------- */}
-        <div className={styles.inputGroup}>
-          <div
-            className={`${styles.inputWrapper} ${
-              formData.message ? styles.filled : ""
-            }`}
-          >
-            <label htmlFor="message" className={styles.messageLabel}>
-              Kommentar / Ønsker
-            </label>
-            <textarea
-              name="message"
-              maxLength="300"
-              onChange={handleChange}
-              value={formData.message}
-              onBlur={handleBlur}
-            />
-          </div>
-          {errors.message && (
-            <p className={styles.errorMessage}>{errors.message}</p>
-          )}
-          <p
-            className={`${styles.characterCount} ${
-              characterCount >= 300 ? styles.characterCountWarning : ""
-            }`}
-          >
-            Maks antall tegn {characterCount}/300
+        <div className={styles.payBox}>
+          <p className={styles.payLabel}>Bestillingen er gyldig når betaling er mottatt</p>
+          <p className={styles.payAmount}>
+            Vipps <strong>{confirmedOrder.price} kr</strong> til{" "}
+            <strong>{VIPPS_NUMBER}</strong>
           </p>
         </div>
 
-        {/* -------------------- */}
-        <div className={styles.actionContainer}>
-          <div className={styles.pricingContainer}>
-            <p className={styles.priceLine}>
-              Trepris: <span>{basePrice} kr</span>
-            </p>
-
-            <p className={styles.priceLine}>
-              Høyde-tillegg: {heightExtra || 0} kr
-            </p>
-
-            <p className={styles.priceLine}>Levering: {shippingFee} kr</p>
-
-            <p className={styles.totalPrice}>Total: {price} kr</p>
+        <dl className={styles.summary}>
+          <div>
+            <dt>Juletre</dt>
+            <dd>
+              {confirmedOrder.treeType}, {confirmedOrder.treeForm.toLowerCase()}
+            </dd>
           </div>
+          <div>
+            <dt>Kvister</dt>
+            <dd>{confirmedOrder.branchDensity}</dd>
+          </div>
+          <div>
+            <dt>Høyde</dt>
+            <dd>{formatHeight(confirmedOrder.treeHeight)} m</dd>
+          </div>
+          <div>
+            <dt>Levering</dt>
+            <dd>
+              {confirmedOrder.address}, {confirmedOrder.postalNumber}{" "}
+              {confirmedOrder.postalCity} – uke {DELIVERY_WEEKS}
+            </dd>
+          </div>
+        </dl>
 
-          <p className={styles.successMessage}>{successMessage}</p>
-          <p className={styles.errorMessage}>{errorMessage}</p>
+        <Button variant="secondary" onClick={() => setConfirmedOrder(null)}>
+          Bestill et tre til
+        </Button>
+      </section>
+    );
+  }
 
-          <Button classname={styles.submitButton} type="submit">
-            {isLoading ? (
-              <Spinner spinnerClassName={styles.loadingCircle} />
-            ) : (
-              "Bestill"
-            )}
-          </Button>
+  // -------------------- Form --------------------
+  return (
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      {/* Contact info */}
+      <fieldset className={styles.section}>
+        <legend className={styles.legend}>Kontaktinfo</legend>
+
+        <div className={styles.field}>
+          <label htmlFor="name">Navn</label>
+          <input
+            type="text"
+            maxLength={50}
+            autoComplete="name"
+            {...fieldProps("name")}
+          />
+          {errorFor("name")}
         </div>
-      </form>
-    </fieldset>
+
+        <div className={styles.row}>
+          <div className={styles.field}>
+            <label htmlFor="email">E-post</label>
+            <input type="email" autoComplete="email" {...fieldProps("email")} />
+            {errorFor("email")}
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="phone">Telefon</label>
+            <input
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              {...fieldProps("phone")}
+            />
+            {errorFor("phone")}
+          </div>
+        </div>
+      </fieldset>
+
+      {/* Delivery */}
+      <fieldset className={styles.section}>
+        <legend className={styles.legend}>Levering</legend>
+
+        <div className={styles.field}>
+          <label htmlFor="address">Leveringsadresse</label>
+          <input
+            type="text"
+            autoComplete="street-address"
+            {...fieldProps("address")}
+          />
+          {errorFor("address")}
+        </div>
+
+        <div className={`${styles.row} ${styles.postalRow}`}>
+          <div className={styles.field}>
+            <label htmlFor="postalNumber">Postnummer</label>
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              maxLength={4}
+              {...fieldProps("postalNumber")}
+            />
+            {errorFor("postalNumber")}
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="postalCity">By/Sted</label>
+            <input
+              type="text"
+              autoComplete="address-level2"
+              {...fieldProps("postalCity")}
+            />
+            {errorFor("postalCity")}
+          </div>
+        </div>
+
+        {outsideDeliveryArea && (
+          <p className={styles.notice} role="status">
+            Vi leverer vanligvis ikke til {formData.postalNumber}. Du kan
+            fortsatt sende bestillingen, så tar vi kontakt – eller ring oss på
+            970 88 994.
+          </p>
+        )}
+      </fieldset>
+
+      {/* Tree */}
+      <fieldset className={styles.section}>
+        <legend className={styles.legend}>Velg juletre</legend>
+
+        {RADIO_GROUPS.map((group) => (
+          <fieldset
+            key={group.name}
+            className={styles.choiceGroup}
+            aria-describedby={
+              errors[group.name] ? `${group.name}-error` : undefined
+            }
+          >
+            <legend className={styles.choiceLegend}>{group.legend}</legend>
+            <div className={styles.choices}>
+              {group.options.map((option) => (
+                <label
+                  key={option.id}
+                  htmlFor={option.id}
+                  className={styles.choice}
+                >
+                  <input
+                    type="radio"
+                    id={option.id}
+                    name={group.name}
+                    value={option.value}
+                    checked={formData[group.name] === option.value}
+                    onChange={handleChange}
+                    aria-invalid={errors[group.name] ? "true" : undefined}
+                  />
+                  <span className={styles.choiceText}>
+                    {option.label ?? option.value}
+                  </span>
+                  {group.name === "treeType" && (
+                    <span className={styles.choicePrice}>
+                      {TREE_PRICES[option.value]} kr
+                    </span>
+                  )}
+                </label>
+              ))}
+            </div>
+            {errorFor(group.name)}
+          </fieldset>
+        ))}
+
+        {/* Tree Height */}
+        <div className={styles.field}>
+          <label htmlFor="treeHeight">Høyde på treet</label>
+          <div className={styles.heightInputWrap}>
+            <input
+              type="text"
+              inputMode="decimal"
+              placeholder="2,3"
+              className={styles.heightInput}
+              {...fieldProps("treeHeight")}
+            />
+            <span className={styles.heightUnit}>meter</span>
+          </div>
+          <p className={styles.hint}>
+            Standard er 2,3 m om du lar feltet stå tomt. Tillegg for høye trær:
+            Fjelledelgran fra {formatHeight(HEIGHT_SURCHARGE["Fjelledelgran"].limit)}{" "}
+            m (+{HEIGHT_SURCHARGE["Fjelledelgran"].extra} kr), Norsk gran fra{" "}
+            {formatHeight(HEIGHT_SURCHARGE["Norsk gran"].limit)} m (+
+            {HEIGHT_SURCHARGE["Norsk gran"].extra} kr).
+          </p>
+          {errorFor("treeHeight")}
+        </div>
+      </fieldset>
+
+      {/* Comment */}
+      <fieldset className={styles.section}>
+        <legend className={styles.legend}>Kommentar / ønsker</legend>
+        <div className={styles.field}>
+          <label htmlFor="message" className={styles.visuallyHidden}>
+            Kommentar / ønsker
+          </label>
+          <textarea
+            maxLength={300}
+            rows={4}
+            placeholder="Valgfritt – f.eks. ønsker om treet eller levering"
+            {...fieldProps("message")}
+          />
+          <p
+            className={`${styles.characterCount} ${
+              formData.message.length >= 300 ? styles.characterCountWarning : ""
+            }`}
+          >
+            {formData.message.length}/300 tegn
+          </p>
+          {errorFor("message")}
+        </div>
+      </fieldset>
+
+      {/* Summary */}
+      <div className={styles.summaryBox}>
+        <dl className={styles.priceList}>
+          <div>
+            <dt>Trepris</dt>
+            <dd>{basePrice} kr</dd>
+          </div>
+          <div>
+            <dt>Høydetillegg</dt>
+            <dd>{heightExtra || 0} kr</dd>
+          </div>
+          <div>
+            <dt>Levering</dt>
+            <dd>{shippingFee} kr</dd>
+          </div>
+          <div className={styles.totalRow}>
+            <dt>Total</dt>
+            <dd>{price} kr</dd>
+          </div>
+        </dl>
+
+        <p className={styles.payNote}>
+          Du betaler med Vipps til <strong>{VIPPS_NUMBER}</strong> etter at du
+          har sendt bestillingen.
+        </p>
+
+        {errorMessage && (
+          <p className={styles.sendError} role="alert">
+            {errorMessage}
+          </p>
+        )}
+
+        <Button
+          type="submit"
+          classname={styles.submitButton}
+          disabled={isLoading}
+          aria-busy={isLoading}
+        >
+          {isLoading ? (
+            <>
+              <Spinner
+                wrapperClassName={styles.spinnerWrap}
+                spinnerClassName={styles.loadingCircle}
+              />
+              Sender …
+            </>
+          ) : (
+            "Send bestilling"
+          )}
+        </Button>
+      </div>
+    </form>
   );
 };
 

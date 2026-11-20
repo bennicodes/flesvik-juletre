@@ -1,4 +1,4 @@
-import { faBars, faTree } from "@fortawesome/free-solid-svg-icons";
+import { faBars, faTree, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { useEffect, useState } from "react";
@@ -43,6 +43,7 @@ const Navbar = () => {
         {/* Links */}
         <nav>
           <ul
+            id="main-menu"
             className={`${styles.navLinks} ${
               isMenuActive ? styles.navLinksActive : ""
             }`}
@@ -86,8 +87,18 @@ const Navbar = () => {
           </ul>
         </nav>
         {/* Menu on smaller screens */}
-        <Button classname={styles.menuButton} onClick={handleMenuToggle}>
-          <FontAwesomeIcon className={styles.menuIcon} icon={faBars} />
+        <Button
+          variant="ghost"
+          classname={styles.menuButton}
+          onClick={handleMenuToggle}
+          aria-label={isMenuActive ? "Lukk meny" : "Åpne meny"}
+          aria-expanded={isMenuActive}
+          aria-controls="main-menu"
+        >
+          <FontAwesomeIcon
+            className={styles.menuIcon}
+            icon={isMenuActive ? faXmark : faBars}
+          />
         </Button>
       </div>
     </div>

@@ -1,3 +1,5 @@
+import { faTree } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useNavigate } from "react-router-dom";
 import styles from "./App.module.css";
 import Button from "./components/Button/Button.jsx";
@@ -27,10 +29,10 @@ function App() {
         <section className={styles.heroSection}>
           <div className={styles.heroOverlay}>
             <h1 className={styles.heroHeading}>Flesvik Juletre</h1>
-            <h3 className={styles.introHeading}>
+            <p className={styles.introHeading}>
               Finn ditt perfekte juletre – selvhogst i Feiring, selvbetjening på
               Eidsvoll Verk, eller få det levert rett hjem i ukene 49–51.
-            </h3>
+            </p>
 
             <div className={styles.buttonGroup}>
               <Button
@@ -52,9 +54,9 @@ function App() {
             <div className={styles.textContainer}>
               <div>
                 <h2>Sjølhogst på Flesvik Gård</h2>
-                <h4>
+                <p className={styles.address}>
                   <strong>Adresse:</strong> Feiringvegen 1346, 2093 Feiring
-                </h4>
+                </p>
               </div>
               <p>
                 Flesvik Juletre handler ikke bare om å kjøpe et tre, men om å
@@ -85,12 +87,14 @@ function App() {
             </div>
           </div>
 
-          <div className={styles.divider}></div>
+          <div className={styles.divider} aria-hidden="true">
+            <FontAwesomeIcon icon={faTree} className={styles.dividerIcon} />
+          </div>
 
           <div className={`${styles.description} ${styles.secondDescription}`}>
             <div className={styles.imageContainer}>
               <img
-                src="/assets/images/selvbetjening.png"
+                src="/assets/images/selvbetjening-foto.jpg"
                 alt="Selvbetjeningsområde for juletresalg på Haakens gård, Eidsvoll Verk"
                 className={styles.descriptionImage}
               />
@@ -98,10 +102,10 @@ function App() {
             <div className={styles.textContainer}>
               <div>
                 <h2>Selvbetjening på Haakens gård</h2>
-                <h4>
+                <p className={styles.address}>
                   <strong>Adresse:</strong> Østre Hurdalveg 46, 2074 Eidsvoll
                   Verk
-                </h4>
+                </p>
               </div>
               <p>
                 På vei hjem fra jobb eller ut på helgetur? Stikk innom Haakens

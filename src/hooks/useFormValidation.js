@@ -4,6 +4,12 @@ export default function useContactFormValidation() {
   const [errors, setErrors] = useState({});
   const emailRegex = /\S+@\S+\.\S+/;
   const phoneRegex = /^\d{8}$/; // Regex for 8-digit phone number
+  const heightMessage = "Oppgi høyden i meter, for eksempel 2,3";
+  // Accepts both "2,5" and "2.5"
+  const isValidHeight = (value) => {
+    const height = parseFloat(String(value).replace(",", "."));
+    return /^\d+([.,]\d+)?$/.test(String(value).trim()) && height > 0;
+  };
 
   const validate = (formData) => {
     let newErrors = {};
@@ -53,7 +59,11 @@ export default function useContactFormValidation() {
     }
     // ------------------
     if (!formData.branchDensity) {
-      newErrors.branchDensity = "Vennligst velg tettheet mellom kvistene";
+      newErrors.branchDensity = "Vennligst velg tetthet på kvistene";
+    }
+    // ------------------
+    if (formData.treeHeight && !isValidHeight(formData.treeHeight)) {
+      newErrors.treeHeight = heightMessage;
     }
     // ------------------
     if (formData.message.trim().length > 300) {
@@ -105,6 +115,10 @@ export default function useContactFormValidation() {
     if (name === "treeForm" && !value) message = "Vennligst velg form på treet";
     if (name === "branchDensity" && !value)
       message = "Vennligst velg tetthet på kvistene";
+
+    if (name === "treeHeight") {
+      if (value && !isValidHeight(value)) message = heightMessage;
+    }
 
     if (name === "message") {
       if (value.trim().length > 300) message = "Maks 300 tegn";
