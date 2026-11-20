@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export const TREE_PRICES = {
-  Fjelledelgran: 600,
+  Fjelledelgran: 700,
   "Norsk gran": 450,
 };
 
