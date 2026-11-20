@@ -29,7 +29,7 @@ function App() {
             <h1 className={styles.heroHeading}>Flesvik Juletre</h1>
             <h3 className={styles.introHeading}>
               Finn ditt perfekte juletre – selvhogst i Feiring, selvbetjening på
-              Eidsvoll Verk, eller få det levert rett hjem i ukene 49–51.
+              Eidsvoll Verk, eller få det levert rett hjem i ukene 49–52.
             </h3>
 
             <div className={styles.buttonGroup}>

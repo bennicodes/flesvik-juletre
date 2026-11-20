@@ -42,7 +42,7 @@ const Order = () => {
               <p>
                 Levering skjer i uke{" "}
                 <span>
-                  <strong>49, 50 og 51 </strong>
+                  <strong>49, 50, 51 og 52 </strong>
                 </span>
                 til disse postnumrene:{" "}
                 <span>
