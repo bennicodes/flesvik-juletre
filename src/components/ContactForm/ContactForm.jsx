@@ -132,7 +132,13 @@ const ContactForm = () => {
 
     try {
       setIsLoading(true);
-      await sendContactEmail(updatedFormData);
+      await sendContactEmail({
+        ...updatedFormData,
+        basePrice,
+        heightExtra: heightExtra || 0,
+        shippingFee,
+        price,
+      });
       setConfirmedOrder({ ...updatedFormData, price, heightExtra });
       setFormData(EMPTY_FORM);
       setSubmitted(false);

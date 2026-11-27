@@ -24,6 +24,10 @@ export const sendContactEmail = async (formData) => {
         branchDensity: formData.branchDensity,
         treeHeight: formData.treeHeight,
         message: formData.message,
+        basePrice: formData.basePrice,
+        heightExtra: formData.heightExtra,
+        shippingFee: formData.shippingFee,
+        price: formData.price,
         time: new Date().toLocaleString("no-NO"),
       },
       EMAILJS_API_KEY
@@ -40,6 +44,7 @@ export const sendContactEmail = async (formData) => {
         treeHeight: formData.treeHeight,
         treeForm: formData.treeForm,
         branchDensity: formData.branchDensity,
+        price: formData.price,
       },
       EMAILJS_API_KEY
     );

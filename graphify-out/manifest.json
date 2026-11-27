@@ -10,37 +10,37 @@
     "semantic_hash": "42784c6c77efde51b82e907e59655ab9"
   },
   "src/App.jsx": {
-    "mtime": 1790540218.5038676,
-    "ast_hash": "cd56c9cd4fede72f133d612229b46d5f",
+    "mtime": 1795786160.9253976,
+    "ast_hash": "7530f93135ccd6d025b9ffe442d3ef44",
     "semantic_hash": ""
   },
   "src/Routes/Routes.jsx": {
-    "mtime": 1790462674.2240944,
+    "mtime": 1795785726.2525568,
     "ast_hash": "ca8e73544a94a7b55ffad8714406835f",
     "semantic_hash": ""
   },
   "src/components/Button/Button.jsx": {
-    "mtime": 1790460720.0669427,
+    "mtime": 1795785726.2538195,
     "ast_hash": "9a38c7b814afe1b763db34776aabba5d",
     "semantic_hash": ""
   },
   "src/components/Carousel/Carousel.jsx": {
-    "mtime": 1790462052.2553596,
+    "mtime": 1795785726.2574215,
     "ast_hash": "5430b90f96712242a198a65cebd9b538",
     "semantic_hash": ""
   },
   "src/components/ContactForm/ContactForm.jsx": {
-    "mtime": 1790460938.6551223,
-    "ast_hash": "ad42a3191865c129b7f7de6d0cb555c8",
+    "mtime": 1795810973.1852324,
+    "ast_hash": "7139b4b6a60b1505609c489ccccf90b3",
     "semantic_hash": ""
   },
   "src/components/Footer/Footer.jsx": {
-    "mtime": 1790461598.6032622,
+    "mtime": 1795785726.2663279,
     "ast_hash": "da0b51ba2bb8fc87e4a1312177cd72bc",
     "semantic_hash": ""
   },
   "src/components/Navbar/Navbar.jsx": {
-    "mtime": 1790460763.718196,
+    "mtime": 1795785726.2702796,
     "ast_hash": "68f13afab260624b0babfe0df29d0707",
     "semantic_hash": ""
   },
@@ -50,12 +50,12 @@
     "semantic_hash": "9a5046d6ca52d15b7d1a688a34f57485"
   },
   "src/config/emailJsConfig.js": {
-    "mtime": 1764627369.3950953,
-    "ast_hash": "828df6c38e8d8d4e6033dc6989d9d7bd",
-    "semantic_hash": "828df6c38e8d8d4e6033dc6989d9d7bd"
+    "mtime": 1795810973.6085162,
+    "ast_hash": "441e4b75cca02d0e835e5f20428979f6",
+    "semantic_hash": ""
   },
   "src/hooks/useFormValidation.js": {
-    "mtime": 1790460869.7883542,
+    "mtime": 1795785726.2757785,
     "ast_hash": "9b034c3c25fa652ea4a09e3cab2b01d3",
     "semantic_hash": ""
   },
@@ -70,8 +70,8 @@
     "semantic_hash": "2cffb9dc5e7d0fe32b282f9afa1749b7"
   },
   "src/hooks/useTreePrice.js": {
-    "mtime": 1790460869.7864885,
-    "ast_hash": "16f6af8edf0c3d2ccd74a981f6e2b828",
+    "mtime": 1795785726.2765179,
+    "ast_hash": "f667dbc2a639a33aa66f280261f7fbb0",
     "semantic_hash": ""
   },
   "src/main.jsx": {
@@ -80,17 +80,17 @@
     "semantic_hash": "7785f5f67653e0578ee4e6dee4090cbc"
   },
   "src/pages/AboutUs/AboutUs.jsx": {
-    "mtime": 1790460849.9632006,
+    "mtime": 1795785726.2795649,
     "ast_hash": "6c56af37699a636b3583547bf73cda1c",
     "semantic_hash": ""
   },
   "src/pages/Order/Order.jsx": {
-    "mtime": 1790460959.4285586,
-    "ast_hash": "48766e55813ec422cc031dfbc04d9f1a",
+    "mtime": 1795786087.2993753,
+    "ast_hash": "0174ce2df8393f1760e3413a38172f25",
     "semantic_hash": ""
   },
   "src/pages/OurTrees/OurTrees.jsx": {
-    "mtime": 1790461814.1549072,
+    "mtime": 1795785726.290143,
     "ast_hash": "d93f30c19c0f2be9861c75c7d1de49c1",
     "semantic_hash": ""
   },
@@ -105,8 +105,8 @@
     "semantic_hash": "88439104b3c207f17d33ef3160e3b080"
   },
   "src/config/delivery.js": {
-    "mtime": 1790460869.7526066,
-    "ast_hash": "2a91b1a0740c5c12b42ff65777f3b2e8",
+    "mtime": 1795786295.632354,
+    "ast_hash": "ec57da23bd5c5142e6d21675cd8d7f27",
     "semantic_hash": ""
   },
   "README.md": {
@@ -165,7 +165,7 @@
     "semantic_hash": ""
   },
   "public/assets/images/juletre-sommer.jpg": {
-    "mtime": 1790462052.1698513,
+    "mtime": 1795785726.2295785,
     "ast_hash": "80130f317a36f525c54f2b9537498708",
     "semantic_hash": ""
   },
@@ -175,12 +175,12 @@
     "semantic_hash": ""
   },
   "public/assets/images/kundebilde-1.jpg": {
-    "mtime": 1790462052.1904898,
+    "mtime": 1795785726.235235,
     "ast_hash": "157646fb5b4ed462fb00807028a5e339",
     "semantic_hash": ""
   },
   "public/assets/images/kundebilde-2.jpg": {
-    "mtime": 1790462052.206086,
+    "mtime": 1795785726.241981,
     "ast_hash": "d45b373b0315e23aa5a70c206d31769b",
     "semantic_hash": ""
   },
@@ -215,17 +215,17 @@
     "semantic_hash": ""
   },
   "public/assets/images/selvbetjening-foto.jpg": {
-    "mtime": 1790461664.7111754,
+    "mtime": 1795785726.245564,
     "ast_hash": "c49f28d6533a6101dd80ccaf61136802",
     "semantic_hash": ""
   },
   "public/assets/images/selvbetjening-juletre-foto.jpg": {
-    "mtime": 1790461664.726314,
+    "mtime": 1795785726.247934,
     "ast_hash": "038fa7bb91eabf923838612d5737747b",
     "semantic_hash": ""
   },
   "src/pages/NotFound/NotFound.jsx": {
-    "mtime": 1790462674.1834197,
+    "mtime": 1795785726.281849,
     "ast_hash": "098edd5c3d4cfa735039df8d28f338cc",
     "semantic_hash": ""
   }
