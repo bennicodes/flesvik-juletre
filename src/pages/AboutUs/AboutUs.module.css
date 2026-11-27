@@ -1,123 +1,181 @@
-.aboutSection {
+.rootContainer {
   min-height: 100vh;
-  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
-    url("/assets/images/julekule.jpg") center/cover no-repeat;
-
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: var(--spacing-xl) var(--spacing-medium);
-  font-family: var(--main-font);
-  text-align: center;
+  flex-direction: column;
 }
 
-/* ✨ Innholdsfelt med frostet glass-effekt */
-.content {
-  background: rgb(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px) brightness(1.1);
-  -webkit-backdrop-filter: blur(10px) brightness(1.1);
-  padding: var(--spacing-large) var(--spacing-medium);
-  border-radius: var(--border-radius-small);
-  max-width: 800px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+.rootContainer main {
+  flex: 1;
+}
+
+/* Intro */
+.intro {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + var(--spacing-xl)) var(--spacing-large)
+    var(--spacing-large);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-medium);
   animation: var(--fade-in);
 }
 
-/* 🏷️ Overskrift */
-.header {
-  font-size: var(--xl-font);
-  color: var(--secondary-color); /* 🎄 Rød julefarge */
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
-  margin-bottom: var(--spacing-medium);
+.title {
   font-family: var(--logo-font);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--secondary-color);
 }
 
-/* 📜 Avsnitt */
-.paragraph {
-  font-size: var(--base-font);
-  line-height: 1.8;
-  color: var(--text-color); /* hvit tekst for god kontrast */
-  margin-bottom: var(--spacing-medium);
-  line-height: 1.4;
-  /* text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7); */
+.lead {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.6;
+  max-width: 52ch;
+  color: var(--text-color);
 }
 
-/* 📞 Kontaktseksjon */
-.contact {
-  margin-top: var(--spacing-large);
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: var(--border-radius-medium);
-  padding: var(--spacing-medium);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+/* Wide farm photo */
+.panorama {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-large);
 }
 
-.contact h3 {
-  color: var(--secondary-color); /* Rød overskrift */
-  font-size: var(--medium-font);
-  margin-bottom: var(--spacing-small);
-  font-family: var(--main-font);
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
-}
-
-.contact ul {
+.panorama img {
   width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-raised);
+}
+
+/* Story */
+.story {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-large);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.storyText {
   display: flex;
-  justify-content: center;
-  gap: var(--spacing-large);
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  flex-direction: column;
+  gap: var(--spacing-medium);
 }
 
-.contact li {
-  font-size: var(--base-font);
-  margin: var(--spacing-small) 0;
-  padding-left: 28px;
-  position: relative;
-  text-align: left;
-  color: var(--text-color);
-  /* text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5); */
+.storyText h2,
+.contact h2 {
+  color: var(--secondary-color);
+  font-size: var(--large-font);
 }
 
-.contact li a {
-  color: var(--text-color);
-}
-
-.contact li::before {
-  content: "🎄";
-  position: absolute;
-  left: 0;
-  top: 0;
+.storyText p {
   font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 55ch;
 }
 
-.contact li a:hover {
-  color: var(--accent-gold);
-  transition: color 0.3s ease;
+.storyImage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-soft);
 }
 
-/* 🌱 Responsive design */
-@media (max-width: 700px) {
-  .content {
-    padding: var(--spacing-medium);
+/* Contact */
+.contact {
+  max-width: var(--content-width);
+  margin: 0 auto var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-large);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-large);
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.contactList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-medium);
+}
+
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-medium);
+  min-width: 240px;
+  padding: var(--spacing-medium) var(--spacing-large);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--border-radius-medium);
+  background-color: var(--surface);
+  color: var(--text-color);
+  text-decoration: none;
+  text-align: left;
+  font-size: var(--medium-font);
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s;
+}
+
+.contactLink svg {
+  color: var(--secondary-color);
+}
+
+.contactLink:hover {
+  border-color: var(--secondary-color);
+  background-color: var(--surface-tint);
+}
+
+.contactName {
+  display: block;
+  font-size: var(--small-font);
+  color: var(--text-soft);
+}
+
+.address {
+  color: var(--text-soft);
+}
+
+.address svg {
+  color: var(--secondary-color);
+  margin-right: var(--spacing-xs);
+}
+
+@media (max-width: 800px) {
+  .intro {
+    padding: calc(var(--nav-height) + var(--spacing-large))
+      var(--spacing-medium) var(--spacing-large);
   }
 
-  .header {
-    font-size: var(--large-font);
+  .panorama {
+    padding: 0 var(--spacing-medium);
   }
 
-  .paragraph {
-    font-size: 0.95rem;
+  .panorama img {
+    aspect-ratio: 4 / 3;
   }
 
-  .contact h3 {
-    font-size: 1rem;
+  .story {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-large);
+    padding: var(--spacing-large) var(--spacing-medium);
   }
 
-  .contact li {
-    font-size: 0.95rem;
+  .contact {
+    padding: var(--spacing-large) var(--spacing-medium);
+  }
+
+  .contactList {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .contactLink {
+    min-width: 0;
   }
 }

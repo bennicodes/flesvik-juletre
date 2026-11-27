@@ -1,3 +1,5 @@
+import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 import Button from "../../components/Button/Button";
 import Carousel from "../../components/Carousel/Carousel";
@@ -12,7 +14,7 @@ const OurTrees = () => {
 
   const images = [
     {
-      src: "/assets/images/selvbetjening.png",
+      src: "/assets/images/selvbetjening-foto.jpg",
       alt: "Selvbetjening av juletre på Eidsvoll Verk",
     },
     {
@@ -24,15 +26,15 @@ const OurTrees = () => {
       alt: "Fornøyd kunde med pyntet juletre fra Flesvik Juletre",
     },
     {
-      src: "assets/images/juletre-sommer.jpg",
+      src: "/assets/images/juletre-sommer.jpg",
       alt: "Juletreskog på sommeren i Feiring",
     },
     {
-      src: "assets/images/kundebilde-2.jpg",
+      src: "/assets/images/kundebilde-2.jpg",
       alt: "Fornøyd kunde med pyntet juletre fra Flesvik Juletre",
     },
     {
-      src: "assets/images/selvbetjening-juletre.png",
+      src: "/assets/images/selvbetjening-juletre-foto.jpg",
       alt: "Selvbetjening av juletre på Haakens gård på Eidsvoll Verk",
     },
   ];
@@ -82,20 +84,20 @@ const OurTrees = () => {
           </div>
           <div className={styles.heroButtons}>
             <Button
-              classname={styles.heroButton}
+              variant="light"
               onClick={() => {
                 scrollToSection("trees");
               }}
             >
-              Våre juletrær ↓
+              Våre juletrær <FontAwesomeIcon icon={faArrowDown} />
             </Button>
             <Button
-              classname={styles.heroButton}
+              variant="light"
               onClick={() => {
                 scrollToSection("maintenance");
               }}
             >
-              Stell av juletre ↓
+              Stell av juletre <FontAwesomeIcon icon={faArrowDown} />
             </Button>
           </div>
         </div>
@@ -103,8 +105,8 @@ const OurTrees = () => {
       <main>
         {/* Trees Section */}
         <section className={styles.trees} id="trees">
-          <div className={styles.tree}>
-            <h2>Norsk Gran</h2>
+          <article className={styles.tree}>
+            <h2>Norsk gran</h2>
             <p>
               Den klassiske norske julgrana, kjent for sin gode lukt og
               tradisjonelle utseende. Trives best om den får vann jevnlig. Nåler
@@ -117,9 +119,9 @@ const OurTrees = () => {
               alt="Norsk gran – klassisk juletre med frisk duft og naturlig uttrykk"
               className={styles.treeImage}
             />
-          </div>
+          </article>
 
-          <div className={styles.tree}>
+          <article className={styles.tree}>
             <h2>Fjelledelgran</h2>
             <p>
               Kjent for myke nåler som ikke stikker, og god holdbarhet. Ofte
@@ -133,7 +135,7 @@ const OurTrees = () => {
               alt="Fjelledelgran – fyldig juletre med myke nåler og elegant form"
               className={styles.treeImage}
             />
-          </div>
+          </article>
         </section>
 
         {/* Tree Maintenance */}
@@ -158,8 +160,8 @@ const OurTrees = () => {
           </div>
           <div className={styles.imageContainer}>
             <img
-              src="/assets/images/christmas-tree.jpeg"
-              alt="Juletre pyntet og klart til jul i norsk stue"
+              src="/assets/images/kundebilde-1.jpg"
+              alt="Pyntet juletre fra Flesvik Juletre i stua hos en kunde"
             />
           </div>
         </section>
@@ -173,9 +175,9 @@ const OurTrees = () => {
         <Button
           classname={styles.scrollTopBtn}
           onClick={handleScrollToTop}
-          aria-label="Scroll to top"
+          aria-label="Til toppen"
         >
-          ↑
+          <FontAwesomeIcon icon={faArrowUp} />
         </Button>
       )}
     </div>

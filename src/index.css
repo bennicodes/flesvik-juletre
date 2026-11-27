@@ -1,10 +1,13 @@
 @font-face {
   font-family: "PlayfairDisplay";
-  src: url("/public/assets/fonts/PlayfairDisplay-VariableFont_wght.ttf");
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont_wght.ttf");
+  font-weight: 400 900;
+  font-display: swap;
 }
 @font-face {
-  font-family: "GreatVibes-Regular";
-  src: url("/public/assets/fonts/CinzelDecorative-Regular.ttf");
+  font-family: "CinzelDecorative";
+  src: url("/assets/fonts/CinzelDecorative-Regular.ttf");
+  font-display: swap;
 }
 
 * {
@@ -17,9 +20,12 @@
 body {
   min-width: 350px;
   background-color: var(--background-color);
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+  color: var(--text-color);
+  font-family: var(--main-font);
+  line-height: 1.5;
+  /* Playfair defaults to old-style numerals – lining ones read better for phone/postcode/price */
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
 }
 
 a,
@@ -27,35 +33,68 @@ button {
   cursor: pointer;
 }
 
+/* Form controls don't inherit fonts by default – make them */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 /* Variables */
 :root {
   /* Colors */
-  --text-color: #1f2937; /* dark gray/brown for text */
-  --secondary-text-color: #f9fafb; /* light text for contrast */
-  --background-color: #f9fafb; /*warm cream background*/
-  --secondary-background-color: #047857; /* Christmas tree green */
-  --navbar-background: #fcfcfc; /* darker green for navbar */
-  --primary-color: #7c3aed; /* purple accent for buttons/links */
-  --accent-gold: #a28010; /* gold for links or highlights */
-  --text-muted: #ffffff;
-  --radio-highlight: #047857;
-  --error-color: #ffd261;
+  --text-color: #1f2937;
+  --text-soft: #4b5563; /* secondary text on light surfaces */
+  --secondary-text-color: #f9fafb; /* light text on red/dark */
+  --background-color: #f9fafb;
+  --surface: #ffffff;
+  --surface-tint: #fbf3f3; /* faint red wash for selected/hover */
+  --line: #e2e2e2;
+  --line-strong: #c9c9c9;
+  --navbar-background: #fcfcfc;
+  --radio-highlight: #b22222;
+  --error-color: #a1161b;
+  --success-color: #1d6b3f;
+  --focus-ring: #2563eb;
 
-  /* Buttons */
-  --secondary-color: #b22222; /* Christmas red for buttons/accent */
-  --header-button-color: #10b981; /* green button */
-  --header-button-hover: #059669; /* darker green on hover */
+  /* Brand */
+  --secondary-color: #b22222; /* Christmas red */
+  --secondary-color-dark: #8e1a1a;
 
   /* Spacing */
+  --spacing-xs: 0.25rem;
   --spacing-small: 0.5rem;
   --spacing-medium: 1rem;
   --spacing-large: 2rem;
   --spacing-xl: 4rem;
 
+  /* Layout */
+  --nav-height: 72px;
+  --content-width: 1100px;
+
   /* Font */
-  --main-font: "PlayfairDisplay", sans-serif;
-  --logo-font: "GreatVibes-Regular", sans-serif;
-  --small-font: 0.75rem;
+  --main-font: "PlayfairDisplay", Georgia, "Times New Roman", serif;
+  --logo-font: "CinzelDecorative", "PlayfairDisplay", Georgia, serif;
+  --small-font: 0.875rem;
   --base-font: 1rem;
   --medium-font: 1.2rem;
   --large-font: 2rem;
@@ -66,17 +105,33 @@ button {
   --border-radius-medium: 8px;
   --border-radius-large: 16px;
 
+  /* Shadow */
+  --shadow-soft: 0 6px 20px rgba(31, 41, 55, 0.08);
+  --shadow-raised: 0 10px 30px rgba(31, 41, 55, 0.14);
+
   /* Animations */
-  --fade-in: fadeIn 0.5s ease-in-out;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fade-in: fadeIn 0.6s var(--ease-out) both;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

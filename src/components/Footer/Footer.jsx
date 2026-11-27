@@ -18,18 +18,18 @@ const Footer = () => {
               <a href="mailto:flesvikgaard@gmail.com">flesvikgaard@gmail.com</a>
             </li>
             <li>
-              <a href="tel:+4797088994​">Anett: +47 970 88 994</a>
+              <a href="tel:+4797088994">Anett: +47 970 88 994</a>
             </li>
             <li>
-              <a href="tel:+4792094713​">Knut-Harald: +47 920 94 713</a>
+              <a href="tel:+4792094713">Knut-Harald: +47 920 94 713</a>
             </li>
           </ul>
         </section>
 
         {/* Copyright / quick links */}
         <section className={styles.copyrightSection}>
-          <p className={styles.copy}>© 2025 Pareo Webdesign</p>
-          <p>All rights reserved</p>
+          <p className={styles.copy}>© 2025 Flesvik Juletre</p>
+          {/* <p className={styles.credit}>Nettside av Pareo Webdesign</p> */}
         </section>
 
         {/* Social */}

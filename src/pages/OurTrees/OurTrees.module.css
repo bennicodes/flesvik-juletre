@@ -3,286 +3,205 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  font-family: var(--main-font);
-  animation: var(--fade-in);
+}
+
+.rootContainer main {
+  flex: 1;
 }
 
 /* Hero */
 .hero {
   background-color: var(--secondary-color);
   width: 100%;
-  min-height: 500px;
-  padding: 75px var(--spacing-large);
-  position: relative;
-  overflow: hidden;
+  padding: calc(var(--nav-height) + var(--spacing-large)) var(--spacing-large)
+    var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-large);
 }
 
 .hero h1 {
   color: var(--secondary-text-color);
-  padding: var(--spacing-medium) 0;
   text-align: center;
   font-family: var(--logo-font);
-  font-size: var(--large-font);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  animation: var(--fade-in);
 }
 
-/* Hero Buttons --------------- */
-.heroButtons {
+.carouselWrap {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  gap: var(--spacing-large);
-  margin-top: var(--spacing-large);
-  padding: var(--spacing-large) 0;
-}
-.heroButton {
-  padding: var(--spacing-small) var(--spacing-large);
 }
 
-/* ------------------ */
-/* ----- Main ------- */
-/* ------------------ */
-main {
-  flex: 1;
-  background-image: url("");
-  padding: 0;
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-medium);
 }
 
 /* Trees Section */
 .trees {
-  width: 100%;
-  display: flex;
-  justify-content: space-evenly;
-  gap: var(--spacing-xl);
-  padding: var(--spacing-xl);
-  position: relative;
-
-  background-image: url("/assets/images/fireplace-christmas.jpg");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  z-index: 0;
-}
-.trees::before {
-  content: "";
-  position: absolute;
-  inset: 0; /* dekker hele seksjonen */
-  background-color: rgba(0, 0, 0, 0.4); /* mørk overlay – juster opacity */
-  z-index: 1;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-large);
+  padding: var(--spacing-xl) var(--spacing-large);
+  scroll-margin-top: var(--nav-height);
 }
 
 .tree {
-  position: relative;
-  z-index: 2;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  /* width: 500px; */
   display: flex;
   flex-direction: column;
   gap: var(--spacing-medium);
-  padding: var(--spacing-medium) var(--spacing-large);
-  border-radius: var(--border-radius-small);
-  box-shadow: 2px 0 8px rgb(0, 0, 0, 0.5);
-}
-.tree h2 {
-  font-size: var(--large-font);
-  color: var(--secondary-color);
-  text-decoration: underline;
-}
-.tree p {
-  line-height: 1.4;
+  background-color: var(--surface);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  padding-bottom: var(--spacing-large);
 }
 
+.tree h2,
+.tree p {
+  padding: 0 var(--spacing-large);
+}
+
+.tree h2 {
+  font-size: 1.75rem;
+  color: var(--secondary-color);
+  padding-top: var(--spacing-small);
+}
+
+.tree p {
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+/* Image sits on top of the card */
 .treeImage {
-  max-height: 350px;
-  object-fit: contain;
+  order: -1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 /* Maintenance Section */
 .maintenance {
-  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-large) var(--spacing-large) var(--spacing-xl);
+  scroll-margin-top: var(--nav-height);
+}
+
+.description {
   display: flex;
-  gap: var(--spacing-large);
-  padding: var(--spacing-large);
+  flex-direction: column;
+  gap: var(--spacing-medium);
 }
 
 .maintenance h2 {
   color: var(--secondary-color);
-  text-decoration: underline;
   font-size: var(--large-font);
-  margin-left: var(--spacing-large);
 }
 
 .maintenance h3 {
-  margin-left: var(--spacing-large);
-  padding: var(--spacing-medium) 0;
+  font-size: var(--medium-font);
 }
 
+/* Numbered steps – the order matters here */
 .treeList {
-  width: 100%;
-  flex-basis: 50%;
+  counter-reset: step;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--spacing-medium);
-  padding-left: var(--spacing-large);
 }
 
 .treeList li {
-  min-height: 40px;
+  counter-increment: step;
   position: relative;
-  padding-left: 2rem; /* space for the icon */
+  padding-left: 3rem;
+  min-height: 2rem;
   line-height: 1.6;
-  color: var(--text-color);
-  font-weight: bold;
+  max-width: 55ch;
 }
 
 .treeList li::before {
-  content: "🌲";
+  content: counter(step);
   position: absolute;
   left: 0;
   top: 0;
-  font-size: var(--medium-font);
-  line-height: 1.2;
-}
-
-.imageContainer {
-  width: 50%;
-  max-height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* flex-basis: 50%; */
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  color: var(--secondary-text-color);
+  font-weight: 700;
+  font-size: var(--small-font);
 }
 
 .imageContainer img {
-  background-color: var(--secondary-text-color);
-  max-height: 400px;
-  height: 100%;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 520px;
   object-fit: cover;
-  padding: var(--spacing-medium);
-  border: 4px solid var(--secondary-color);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-raised);
 }
 
 /* Scroll to top button */
 .scrollTopBtn {
   position: fixed;
-  bottom: 50px;
-  right: 30px;
-  background-color: var(--secondary-color);
-  color: var(--secondary-text-color);
-  border: 1px solid var(--secondary-text-color);
-  border-radius: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: 24px;
   width: 48px;
   height: 48px;
-  font-size: 1.5rem;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s ease, opacity 0.3s ease;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   z-index: 50;
 }
 
-.scrollTopBtn:hover {
-  transform: scale(1.1);
-  opacity: 0.9;
-}
-
 /* ------------------ RESPONSIVENESS ------------------ */
-
-/* 📱 Mobile (under 700px) */
-@media (max-width: 700px) {
-  .hero h1 {
-    font-size: 2rem;
+@media (max-width: 900px) {
+  .trees {
+    grid-template-columns: 1fr;
+    padding: var(--spacing-large) var(--spacing-medium);
   }
 
-  .carouselWrap {
-    max-width: 100%;
+  .maintenance {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-large);
+    padding: var(--spacing-large) var(--spacing-medium) var(--spacing-xl);
+  }
+
+  .imageContainer img {
+    aspect-ratio: 4 / 3;
+    max-height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: calc(var(--nav-height) + var(--spacing-medium))
+      var(--spacing-medium) var(--spacing-large);
   }
 
   .heroButtons {
-    flex-direction: column;
-    gap: var(--spacing-medium);
-  }
-
-  .trees {
-    flex-direction: column;
-    background-attachment: scroll; /* fixes mobile background jump */
-    gap: var(--spacing-large);
-    padding: var(--spacing-large);
-  }
-
-  .tree {
     width: 100%;
-    max-width: none;
-  }
-
-  .maintenance {
     flex-direction: column;
-    text-align: center;
-    padding: var(--spacing-large);
   }
 
-  .treeList {
-    padding: 0;
-    margin: 0 auto;
-    text-align: left;
-  }
-
-  .imageContainer {
-    width: 100%;
-  }
-
-  .imageContainer img {
-    max-width: 100%;
-  }
-
-  .scrollTopBtn {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
-    bottom: 20px;
-    right: 20px;
+  .tree h2,
+  .tree p {
+    padding: 0 var(--spacing-medium);
   }
 }
-
-/* 💻 Tablet (701px – 1024px) */
-@media (min-width: 701px) and (max-width: 1024px) {
-  .trees {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-large);
-    background-attachment: scroll;
-  }
-
-  .maintenance {
-    flex-direction: column;
-    gap: var(--spacing-large);
-    text-align: center;
-  }
-
-  .treeList {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .treeList li {
-    max-width: 400px;
-  }
-
-  .imageContainer {
-    margin: 0 auto;
-  }
-  .imageContainer img {
-    max-width: 100%;
-  }
-}
-/* Responsiveness */
-/* @media (max-width: 768px) {
-  .maintenance {
-    flex-direction: column;
-  }
-  .treeList,
-  .imageContainer {
-    flex-basis: 100%;
-  }
-} */

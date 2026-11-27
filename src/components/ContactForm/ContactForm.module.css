@@ -1,443 +1,417 @@
 /* ---------------------- */
-/* Animations */
+/* Form layout */
 /* ---------------------- */
-@keyframes swoopIn {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes shake {
-  0% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(-4px);
-  }
-  40% {
-    transform: translateX(4px);
-  }
-  60% {
-    transform: translateX(-4px);
-  }
-  80% {
-    transform: translateX(4px);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-/* ---------------------- */
-/* Container & Layout */
-/* ---------------------- */
-.formContainer {
-  width: 100%;
-  max-width: 1000px;
-  display: flex;
-  justify-content: center;
-  font-family: var(--main-font);
-  color: var(--secondary-text-color);
-  border: 4px solid var(--secondary-color);
-  border-radius: var(--border-radius-large);
-  margin: 0 auto var(--spacing-xl) auto;
-}
-
 .form {
-  background-color: var(--secondary-color);
   width: 100%;
-  max-width: 1000px;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-large);
-  margin: 4px;
-  padding: var(--spacing-xl) var(--spacing-large);
-  border: 1px solid var(--secondary-text-color);
-  border-radius: var(--border-radius-medium);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: var(--spacing-large);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-soft);
+  color: var(--text-color);
 }
 
-/* ---------------------- */
-/* Input Styling */
-/* ---------------------- */
-.inputGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-small);
-}
-
-.inputWrapper {
-  position: relative;
-  width: 100%;
-}
-
-/* Postal */
-.postal {
-  display: flex;
-  flex-direction: row;
-  gap: var(--spacing-xl);
-}
-
-.postalContainer {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-small);
-  flex-grow: 1;
-}
-
-.postNumberGroup {
-  flex-basis: 25%;
-}
-
-.postalNumber input {
-  -webkit-appearance: none; /* Chrome, Safari, Edge */
-  -moz-appearance: textfield; /* Firefox */
-  appearance: none;
-  margin: 0;
-}
-/* Remove arrows for Chrome/Edge/Safari on hover and focus */
-.postalNumber input::-webkit-outer-spin-button,
-.postalNumber input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/* --------------------- */
-
-.inputWrapper input,
-.inputWrapper textarea {
-  width: 100%;
-  background-color: transparent;
+.section {
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5); /* muted gray line */
-  color: var(--secondary-text-color);
-  padding: var(--spacing-small) 0 var(--spacing-small) 4px;
-  font-size: var(--base-font);
-  font-family: var(--main-font);
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.inputWrapper textarea {
-  height: 150px;
-  resize: vertical;
-  font-size: var(--base-font);
-  padding: var(--spacing-small);
-}
-
-.inputWrapper.filled textarea {
-  border: 1px solid var(--secondary-text-color);
-  border-radius: var(--border-radius-medium);
-}
-
-/* Focus States */
-.inputWrapper input:focus,
-.inputWrapper textarea:focus {
-  outline: none;
-  border-bottom: 1px solid var(--secondary-text-color);
-}
-
-.inputWrapper textarea:focus {
-  border: 1px solid var(--secondary-text-color);
-  border-radius: var(--border-radius-medium);
-}
-
-/* Floating Labels */
-.inputWrapper label {
-  position: absolute;
-  left: 0;
-  bottom: 0.5rem;
-  padding: var(--spacing-small) 0;
-  font-size: var(--base-font);
-  color: rgba(255, 255, 255, 0.5);
-  pointer-events: none;
-  transition: all 0.2s ease-out;
-}
-
-.inputWrapper .messageLabel {
-  padding: 12px 0 0 0;
-}
-
-.inputWrapper:focus-within label,
-.inputWrapper.filled label {
-  transform: translateY(-1.5rem);
-  font-size: var(--small-base);
-  color: var(--secondary-text-color);
-}
-
-.inputWrapper.filled input {
-  border-bottom: 1px solid var(--secondary-text-color);
-}
-
-/* ---------------------- */
-/* Radio Group Styling */
-/* ---------------------- */
-.radioGroups {
   display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
+  flex-direction: column;
   gap: var(--spacing-medium);
 }
 
-.radioGroupWrapper {
-  flex: 33%;
+.section + .section {
+  padding-top: var(--spacing-large);
+  border-top: 1px solid var(--line);
 }
 
-.radioGroup {
+.legend {
+  float: left; /* lets legend sit inside the flex flow */
+  width: 100%;
+  margin-bottom: var(--spacing-small);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-medium);
+}
+
+.postalRow {
+  grid-template-columns: 10rem 1fr;
+}
+
+/* ---------------------- */
+/* Fields */
+/* ---------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.field label,
+.choiceLegend {
+  font-size: var(--base-font);
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--border-radius-medium);
+  font-size: var(--base-font);
+  color: var(--text-color);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #6b7280;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: #9ca3af;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(178, 34, 34, 0.18);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--error-color);
+}
+
+.hint {
+  font-size: var(--small-font);
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.notice {
+  padding: var(--spacing-medium);
+  background-color: #fff8e6;
+  border: 1px solid #f0d58a;
+  border-radius: var(--border-radius-medium);
+  font-size: var(--small-font);
+  line-height: 1.5;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------- */
+/* Choice tiles (radio groups) */
+/* ---------------------- */
+.choiceGroup {
+  border: none;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-small);
-  color: var(--secondary-text-color);
-  padding: var(--spacing-small);
-  border: 1px solid var(--secondary-text-color);
-  border-radius: var(--border-radius-medium);
 }
 
-.radioLabel {
-  font-size: var(--base-font);
-  font-weight: 500;
-  margin-bottom: var(--spacing-small);
-  color: var(--secondary-text-color);
+.choiceLegend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--spacing-xs);
 }
 
-.radioOption {
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-small);
+}
+
+.choice {
   display: flex;
   align-items: center;
   gap: var(--spacing-small);
+  min-height: 52px;
+  padding: var(--spacing-small) var(--spacing-medium);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--border-radius-medium);
+  background-color: var(--surface);
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s;
 }
 
-.radioOption input {
+.choice:hover {
+  border-color: #9ca3af;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--secondary-color);
+  background-color: var(--surface-tint);
+  box-shadow: inset 0 0 0 1px var(--secondary-color);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.choice input {
   accent-color: var(--radio-highlight);
-  transform: scale(1.2);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
-.radioGroupWrapper p {
-  display: flex;
-  justify-content: center;
-  padding: var(--spacing-small) 0;
+.choice input:focus-visible {
+  outline: none;
+}
+
+.choiceText {
+  flex: 1;
+}
+
+.choicePrice {
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text-soft);
 }
 
 /* ---------------------- */
 /* Tree height */
 /* ---------------------- */
-.labelWrapper .treeHeightLabel {
-  color: var(--secondary-text-color);
-  position: static;
-  transform: none;
-  transition: none;
-}
-/* Prevent floating label animation from triggering on height input */
-.inputWrapper:focus-within .treeHeightLabel,
-.inputWrapper.filled .treeHeightLabel {
-  transform: none;
+.heightInputWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
 }
 
-.heightInput {
-  max-width: 100px;
+.field .heightInput {
+  width: 7rem;
   text-align: center;
-  margin-left: var(--spacing-small);
-}
-.heightInput::placeholder {
-  color: rgba(255, 255, 255, 0.5);
 }
 
-/* Hide arrows in Chrome, Safari, Edge, and Opera */
-.heightInput::-webkit-outer-spin-button,
-.heightInput::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/* Hide arrows in Firefox */
-.heightInput[type="number"] {
-  -moz-appearance: textfield;
-}
-
-.heightList {
-  /* max-width: 50%; */
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-medium);
-  padding: var(--spacing-medium);
-}
-
-.heightList li {
-  display: list-item;
-  list-style: disc;
-}
-
-.heightList li p {
-  width: 33%;
-  display: flex;
-  justify-content: space-between;
-}
-
-.heightList li p span {
-  font-family: "Times New Roman", Times, serif;
-  white-space: nowrap;
+.heightUnit {
+  color: var(--text-soft);
 }
 
 /* ---------------------- */
 /* Character Counter */
 /* ---------------------- */
 .characterCount {
+  align-self: flex-end;
   font-size: var(--small-font);
-  color: hsla(0, 0%, 100%, 0.7);
-  margin-top: var(--spacing-extra-small);
+  color: var(--text-soft);
 }
 
 .characterCountWarning {
-  color: var(--secondary-color);
+  color: var(--error-color);
+  font-weight: 600;
 }
 
 /* ---------------------- */
-/* Button + Status Messages */
+/* Summary + submit */
 /* ---------------------- */
-.actionContainer {
+.summaryBox {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-small);
-  width: 100%;
+  gap: var(--spacing-medium);
+  padding: var(--spacing-large);
+  background-color: var(--background-color);
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius-medium);
+}
+
+.priceList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.priceList div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-medium);
+  color: var(--text-soft);
+}
+
+.priceList dd {
+  color: var(--text-color);
+}
+
+.priceList .totalRow {
+  margin-top: var(--spacing-small);
+  padding-top: var(--spacing-small);
+  border-top: 1px solid var(--line-strong);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.payNote {
+  font-size: var(--small-font);
+  color: var(--text-soft);
 }
 
 .submitButton {
   width: 100%;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--border-radius-medium);
-  background-color: var(--secondary-text-color);
-  color: var(--secondary-color);
-  font-family: var(--main-font);
+  min-height: 52px;
   font-size: var(--medium-font);
-  transition: all 0.3s ease;
 }
 
-.submitButton:hover {
-  background-color: var(--secondary-color); /* green hover */
-  border-color: var(--secondary-text-color);
-  color: var(--secondary-text-color);
-}
-
-.submitButton:active {
-  transform: scale(0.98);
-  transition: transform 0.1s ease;
+.spinnerWrap {
+  width: auto;
+  height: auto;
 }
 
 .loadingCircle {
-  width: 32px;
-  height: 32px;
-  border-top: 0.5rem solid var(--accent-gold);
+  width: 20px;
+  height: 20px;
+  border-width: 3px;
+  border-top-width: 3px;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
 }
 
 /* ---------------------- */
 /* Messages */
 /* ---------------------- */
-.successMessage {
-  font-size: var(--small-font);
-  color: var(--secondary-text-color);
-  animation: swoopIn 0.5s ease forwards;
-}
-
 .errorMessage {
   font-size: var(--small-font);
+  font-weight: 600;
   color: var(--error-color);
-  animation: shake 0.3s ease;
 }
 
-/* --------------- */
-/* Pricing */
-/* --------------- */
+.sendError {
+  padding: var(--spacing-medium);
+  background-color: #fdecec;
+  border: 1px solid #f3b9b9;
+  border-radius: var(--border-radius-medium);
+  color: var(--error-color);
+  font-size: var(--small-font);
+  font-weight: 600;
+}
 
-.pricingContainer {
+/* ---------------------- */
+/* Confirmation */
+/* ---------------------- */
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-medium);
+  padding: var(--spacing-xl) var(--spacing-large);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  scroll-margin-top: calc(var(--nav-height) + var(--spacing-medium));
+  animation: var(--fade-in);
+}
+
+.confirmation:focus {
+  outline: none;
+}
+
+.confirmation h2 {
+  font-size: 1.75rem;
+  color: var(--text-color);
+}
+
+.checkIcon {
+  width: 48px;
+  height: 48px;
+  color: var(--success-color);
+}
+
+.payBox {
+  width: 100%;
+  margin: var(--spacing-small) 0;
+  padding: var(--spacing-large);
+  background-color: var(--secondary-color);
+  color: var(--secondary-text-color);
+  border-radius: var(--border-radius-medium);
+}
+
+.payLabel {
+  font-size: var(--small-font);
+  opacity: 0.9;
+}
+
+.payAmount {
+  font-size: 1.5rem;
+}
+
+.summary {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-small);
-}
-.pricingContainer p {
-  font-family: "Times New Roman", Times, serif;
-}
-
-.price {
-  padding-right: var(--spacing-medium);
-  flex-grow: 1;
-  text-align: end;
+  margin-bottom: var(--spacing-medium);
+  text-align: left;
 }
 
-.totalPrice {
-  min-width: 200px;
-  padding: var(--spacing-small) 0;
-  font-family: "Times New Roman", Times, serif;
-  font-weight: 500;
-  font-size: var(--medium-font);
-  text-align: center;
-  border-top: 1px solid var(--background-color);
-}
-
-.shipping {
-  display: flex;
-  align-items: center;
+.summary div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
   gap: var(--spacing-medium);
-  font-size: var(--small-font);
+  padding-bottom: var(--spacing-small);
+  border-bottom: 1px solid var(--line);
 }
+
+.summary dt {
+  color: var(--text-soft);
+}
+
 /* ---------------------- */
 /* Responsive */
 /* ---------------------- */
-@media screen and (max-width: 825px) {
+@media screen and (max-width: 600px) {
   .form {
+    padding: var(--spacing-large) var(--spacing-medium);
+    border-radius: var(--border-radius-medium);
+  }
+
+  .row,
+  .postalRow {
+    grid-template-columns: 1fr;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryBox {
+    padding: var(--spacing-medium);
+  }
+
+  .confirmation {
     padding: var(--spacing-large) var(--spacing-medium);
   }
 
-  .postNumberGroup {
-    flex-basis: 33%;
-  }
-
-  .radioGroups {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .radioGroupWrapper {
-    width: 50%;
-  }
-
-  .radioGroupWrapper .radioLabel {
-    justify-content: start;
-  }
-
-  .heightList li p {
-    width: 50%;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .postal {
-    gap: var(--spacing-large);
-    flex-direction: column;
-  }
-
-  .radioGroupWrapper {
-    width: 100%;
-  }
-
-  .heightList li p {
-    width: 100%;
-  }
-
-  .heightList li p span {
-    padding-left: var(--spacing-medium);
-  }
-
-  .pricingContainer p {
-    width: 100%;
+  .summary div {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }
