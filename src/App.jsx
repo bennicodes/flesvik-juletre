@@ -57,6 +57,10 @@ function App() {
                 <p className={styles.address}>
                   <strong>Adresse:</strong> Feiringvegen 1346, 2093 Feiring
                 </p>
+                <p className={styles.address}>
+                  <strong>Åpent:</strong> Lørdager og søndager fram til jul,
+                  kl. 11–16
+                </p>
               </div>
               <p>
                 Flesvik Juletre handler ikke bare om å kjøpe et tre, men om å
